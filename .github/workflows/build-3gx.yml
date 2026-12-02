@@ -1,0 +1,44 @@
+
+name: Build skylanders_virtual_portal.3gx
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitarm:latest
+
+    defaults:
+      run:
+        working-directory: skylanders_virtual_portal
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build utilities
+        run: |
+          pacman -Syu --noconfirm --needed git make gcc
+
+      - name: Build 3gxtool and CTRPluginFramework
+        run: |
+          git clone --depth=1 https://github.com/PabloMK7/3gxtool.git /tmp/3gxtool
+          make -C /tmp/3gxtool -j$(nproc)
+          cp /tmp/3gxtool/3gxtool $DEVKITPRO/tools/bin/
+
+          git clone --depth=1 https://github.com/PabloMK7/CTRPluginFramework.git /tmp/ctrpf
+          make -C /tmp/ctrpf/Library -j$(nproc)
+          make -C /tmp/ctrpf/Library install
+          cp -f /tmp/ctrpf/Library/3gx.ld ./3gx.ld 2>/dev/null || true
+
+      - name: Compile plugin
+        run: make
+
+      - name: Upload compiled plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: skylanders_virtual_portal-3gx
+          path: skylanders_virtual_portal/*.3gx
