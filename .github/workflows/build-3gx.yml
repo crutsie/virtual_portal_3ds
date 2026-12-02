@@ -18,10 +18,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Install build utilities
         run: |
-          pacman -Syu --noconfirm --needed git make gcc
+          apt-get update
+          apt-get install -y --no-install-recommends git make g++ ca-certificates
 
       - name: Build 3gxtool and CTRPluginFramework
         run: |
