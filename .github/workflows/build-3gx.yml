@@ -33,7 +33,7 @@ jobs:
 
       - name: Build 3gxtool
         run: |
-          git clone --depth=1 https://github.com/Nanquitas/3gxtool.git /tmp/3gxtool
+          git clone --depth=1 https://gitlab.com/thepixellizeross/3gxtool.git /tmp/3gxtool
 
           mkdir -p /tmp/3gxtool/compat
           printf '#include <yaml-cpp/yaml.h>\n' > /tmp/3gxtool/compat/yaml.h
