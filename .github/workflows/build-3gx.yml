@@ -23,12 +23,18 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends git make g++ ca-certificates libyaml-cpp-dev
 
+      
       - name: Build 3gxtool
         run: |
           git clone --depth=1 https://github.com/Nanquitas/3gxtool.git /tmp/3gxtool
-          make -C /tmp/3gxtool LIBDIRS=/usr/lib/x86_64-linux-gnu -j$(nproc)
+          make -C /tmp/3gxtool \
+            LIBDIRS=/usr/lib/x86_64-linux-gnu \
+            CXXFLAGS="-I/tmp/3gxtool/includes -I/tmp/3gxtool/lib/yaml-cpp/include -std=gnu++11" \
+            LDFLAGS="-static-libgcc -static-libstdc++" \
+            -j$(nproc)
           cp /tmp/3gxtool/3gxtool.exe "$DEVKITPRO/tools/bin/3gxtool"
           chmod +x "$DEVKITPRO/tools/bin/3gxtool"
+
 
       - name: Build CTRPluginFramework
         run: |
