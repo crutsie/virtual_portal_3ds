@@ -29,10 +29,7 @@ void IrHookManager::Uninstall() {
     _diag.trackedSrvHandle = 0;
     _diag.trackedIrHandle = 0;
 
-    if (_diag.virtualRecvEvent != 0) {
-        svcCloseHandle(_diag.virtualRecvEvent);
-        _diag.virtualRecvEvent = 0;
-    }
+    _diag.virtualRecvEvent = 0;
 }
 
 void IrHookManager::SetTraceEnabled(bool enabled) {
