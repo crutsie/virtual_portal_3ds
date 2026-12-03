@@ -1,8 +1,9 @@
-
 name: Build skylanders_virtual_portal.3gx
 
 on:
   push:
+    branches: ["**"]
+  pull_request:
     branches: [ main, master ]
   workflow_dispatch:
 
@@ -65,17 +66,17 @@ jobs:
             grep -q "$symbol" ./3gx.ld || exit 1
           done
 
-      - name: Check missing types.h
-        run: |
-          echo "Buscando types.h..."
-          find /opt/devkitpro -iname "types.h" 2>/dev/null
-          find /tmp/ctrpf -iname "types.h" 2>/dev/null
-
       - name: Compile plugin
         run: make
+
+      - name: Verify generated 3GX
+        run: |
+          test -s skylanders_virtual_portal.3gx
+          file skylanders_virtual_portal.3gx
+          ls -lh skylanders_virtual_portal.3gx
 
       - name: Upload compiled plugin
         uses: actions/upload-artifact@v4
         with:
           name: skylanders_virtual_portal-3gx
-          path: skylanders_virtual_portal/*.3gx
+          path: skylanders_virtual_portal/skylanders_virtual_portal.3gx
