@@ -38,6 +38,8 @@ else
   EXTRA_INC   := -I$(CTRULIB)/include -I$(CTRULIB)/include/3ds -I$(CTRPF_DIR)/include -I$(DEVKITPRO)/libctrpf/include
 endif
 
+CXXFLAGS += -D'NORETURN=__attribute__((noreturn))'
+
 LIBS        := $(LIBDIRS_FLG) -lctrpf -lctru -lm
 CPPFILES    := $(foreach dir,$(SOURCES),$(wildcard $(dir)/*.cpp))
 OFILES      := $(patsubst %.cpp,$(BUILD)/%.o,$(notdir $(CPPFILES)))
