@@ -22,7 +22,7 @@ jobs:
       - name: Install build utilities
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git make g++ ca-certificates libyaml-cpp-dev
+          apt-get install -y --no-install-recommends git make g++ ca-certificates libyaml-cpp-dev curl
 
       - name: Build 3gxtool
         run: |
@@ -43,9 +43,21 @@ jobs:
       - name: Build CTRPluginFramework
         run: |
           git clone --depth=1 https://gitlab.com/thepixellizeross/ctrpluginframework.git /tmp/ctrpf
+
           make -C /tmp/ctrpf/Library -j$(nproc)
           make -C /tmp/ctrpf/Library install
-          cp -f /tmp/ctrpf/Library/3gx.ld ./3gx.ld 2>/dev/null || true
+
+          curl -L --fail --retry 3 \
+            https://raw.githubusercontent.com/R-YaTian/CTRPF-ActionReplay/chs/3gx.ld \
+            -o ./3gx.ld
+
+          echo "Comprobando símbolos TLS..."
+          grep -E '__tls_start|__tls_end|__tdata_lma|__tdata_lma_end|__tdata_align' ./3gx.ld
+
+          test -s ./3gx.ld
+          for symbol in __tls_start __tls_end __tdata_lma __tdata_lma_end __tdata_align; do
+            grep -q "$symbol" ./3gx.ld || exit 1
+          done
 
       - name: Check missing types.h
         run: |
