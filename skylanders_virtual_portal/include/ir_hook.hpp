@@ -22,7 +22,8 @@ public:
 
     // Escanea .text del juego en busca de stubs svcSendSyncRequest (svc 0x32)
     // para interceptar "ir:u" y "ir:USER" sin depender de símbolos dinámicos.
-    bool Install();
+    // Hook experimental desactivado mientras se verifica el protocolo IR.
+bool Install();
     void Uninstall();
 
     void SetTraceEnabled(bool enabled);
