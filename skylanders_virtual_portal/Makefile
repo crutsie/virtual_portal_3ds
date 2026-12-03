@@ -50,7 +50,7 @@ INCLUDE     := $(foreach dir,$(INCLUDES),-I$(CURDIR)/$(dir)) $(EXTRA_INC)
 all: $(TARGET).3gx
 
 $(TARGET).3gx: $(TARGET).elf plugin.plgInfo
-	@$(THREEXTOOL) -d $(TARGET).elf plugin.plgInfo $(TARGET).3gx
+	@$(THREEXTOOL) $(TARGET).elf plugin.plgInfo $(TARGET).3gx
 	@echo "Compilado: $(TARGET).3gx"
 
 $(TARGET).elf: $(OFILES)
