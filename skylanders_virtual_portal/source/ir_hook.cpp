@@ -157,6 +157,11 @@ IrHookManager::~IrHookManager() {
 }
 
 bool IrHookManager::Install() {
+    _diag.hooksInstalled = false;
+    _diag.svcStubsPatched = 0;
+
+    return false;
+}
     if (_diag.hooksInstalled) return true;
 
     svcCreateEvent(&_diag.virtualRecvEvent, RESET_ONESHOT);
