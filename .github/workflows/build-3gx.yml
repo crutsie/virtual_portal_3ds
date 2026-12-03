@@ -72,7 +72,6 @@ jobs:
       - name: Verify generated 3GX
         run: |
           test -s skylanders_virtual_portal.3gx
-          file skylanders_virtual_portal.3gx
           ls -lh skylanders_virtual_portal.3gx
 
       - name: Upload compiled plugin
