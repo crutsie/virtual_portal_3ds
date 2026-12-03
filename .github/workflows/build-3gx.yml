@@ -1,3 +1,4 @@
+
 name: Build skylanders_virtual_portal.3gx
 
 on:
@@ -23,8 +24,6 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends git make g++ ca-certificates libyaml-cpp-dev
 
-      
-      
       - name: Build 3gxtool
         run: |
           git clone --depth=1 https://github.com/Nanquitas/3gxtool.git /tmp/3gxtool
@@ -41,9 +40,7 @@ jobs:
           cp /tmp/3gxtool/3gxtool.exe "$DEVKITPRO/tools/bin/3gxtool"
           chmod +x "$DEVKITPRO/tools/bin/3gxtool"
 
-
-
-           - name: Build CTRPluginFramework
+      - name: Build CTRPluginFramework
         run: |
           git clone --depth=1 https://gitlab.com/thepixellizeross/ctrpluginframework.git /tmp/ctrpf
           make -C /tmp/ctrpf/Library -j$(nproc)
