@@ -19,6 +19,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Download 3GX linker script
+        run: |
+          curl -fL --retry 3 \
+            https://raw.githubusercontent.com/R-YaTian/CTRPF-ActionReplay/chs/3gx.ld \
+            -o 3gx.ld
+
       - name: Install build utilities
         run: |
           apt-get update
