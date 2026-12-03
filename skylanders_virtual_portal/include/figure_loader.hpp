@@ -7,8 +7,9 @@ class FigureLoader {
 public:
     FigureLoader() = default;
 
-    // Lee un dump de 1024 bytes en modo solo lectura desde la tarjeta SD.
-    // Los datos se copian a un buffer en RAM para no modificar jamás el archivo original.
+    // Carga experimental de un archivo de 1024 bytes desde la SD.
+    // La estructura interna y los offsets todavía no están verificados.
+    // El archivo original se abre solo en lectura y se copia a RAM.
     bool LoadFromSd(const std::string& fullPath, std::string& outError);
     bool Reload(std::string& outError);
     void Unload();

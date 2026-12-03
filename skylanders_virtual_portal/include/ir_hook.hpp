@@ -20,10 +20,8 @@ public:
     explicit IrHookManager(PortalEngine& engine);
     ~IrHookManager();
 
-    // Escanea .text del juego en busca de stubs svcSendSyncRequest (svc 0x32)
-    // para interceptar "ir:u" y "ir:USER" sin depender de símbolos dinámicos.
     // Hook experimental desactivado mientras se verifica el protocolo IR.
-bool Install();
+    bool Install();
     void Uninstall();
 
     void SetTraceEnabled(bool enabled);

@@ -16,41 +16,28 @@ static PortalEngine g_PortalEngine(g_FigureLoader);
 static IrHookManager g_IrHook(g_PortalEngine);
 
 static MenuEntry* g_TogglePortalEntry = nullptr;
-static MenuEntry* g_TraceEntry = nullptr;
 
 static void RefreshPortalMenuLabel() {
     if (!g_TogglePortalEntry) return;
-    g_TogglePortalEntry->Name() = g_PortalEngine.IsEnabled()
-        ? "Virtual Portal: ON"
-        : "Virtual Portal: OFF";
+    g_TogglePortalEntry->Name() = "Virtual Portal: DISABLED (testing)";
 }
 
+// El transporte IR no se activa hasta verificar el protocolo real de cada juego.
 static void ToggleVirtualPortalFunc(MenuEntry* entry) {
     (void)entry;
-
+    g_PortalEngine.SetEnabled(false);
     MessageBox(
-        "La emulacion IR esta desactivada temporalmente. "
-        "El protocolo todavia no esta verificado."
+        "Emulacion desactivada",
+        "El protocolo IR todavia no esta verificado. "
+        "La interceptacion permanece desactivada para evitar cierres del juego."
     )();
-
     RefreshPortalMenuLabel();
 }
 
-    if (nextState) {
-        MessageBox(
-            "Virtual Portal activado",
-            g_FigureLoader.IsLoaded()
-                ? "Emulación lista con figura: " + g_FigureLoader.GetInfo().fileName
-                : "Portal activo sin figura. Usa 'Select Skylander' para cargar un dump."
-        )();
-    }
-}
-
 static void SelectSkylanderFunc(MenuEntry* entry) {
+    (void)entry;
     std::string selectedPath;
-    if (!BrowseSkylanderDump(selectedPath)) {
-        return;
-    }
+    if (!BrowseSkylanderDump(selectedPath)) return;
 
     std::string err;
     if (!g_FigureLoader.LoadFromSd(selectedPath, err)) {
@@ -65,47 +52,39 @@ static void SelectSkylanderFunc(MenuEntry* entry) {
     std::snprintf(
         summary,
         sizeof(summary),
-        "Archivo: %s\nToy ID: 0x%04X | Variant: 0x%04X\nNUID: %08lX\n\nEl archivo original en SD no ha sido modificado.",
+        "Archivo: %s\nToy ID provisional: 0x%04X\nVariant provisional: 0x%04X\nNUID: %08lX\n\nLa figura solo esta cargada en RAM; aun no se emula en el juego.",
         info.fileName.c_str(),
         info.toyId,
         info.variantId,
         info.nuid
     );
-    MessageBox("Skylander cargado en RAM", summary)();
+    MessageBox("Dump cargado (experimental)", summary)();
 }
 
 static void RemoveSkylanderFunc(MenuEntry* entry) {
+    (void)entry;
     if (!g_FigureLoader.IsLoaded()) {
-        MessageBox("Sin figura activa", "No hay ningún Skylander colocado actualmente en el portal virtual.")();
+        MessageBox("Sin figura activa", "No hay ningun dump cargado.")();
         return;
     }
     g_FigureLoader.Unload();
     g_PortalEngine.NotifyFigureRemoved();
-    MessageBox("Figura retirada", "El Skylander ha sido retirado del portal virtual.")();
+    MessageBox("Dump retirado", "La copia de la figura en RAM se ha eliminado.")();
 }
 
 static void CurrentSkylanderFunc(MenuEntry* entry) {
-    const auto& diag = g_IrHook.GetDiagnostics();
+    (void)entry;
     const char* gameName = nullptr;
     IdentifyRunningGame(Process::GetTitleID(), &gameName);
 
-    const char* irName = "Sin detectar aún";
-    if (diag.detectedService == IrServiceKind::IrU) irName = "ir:u (IrDA-SIR)";
-    else if (diag.detectedService == IrServiceKind::IrUser) irName = "ir:USER (IrNop)";
-
-    char buf[384];
+    char buf[320];
     if (g_FigureLoader.IsLoaded()) {
         const auto& info = g_FigureLoader.GetInfo();
         std::snprintf(
             buf,
             sizeof(buf),
-            "Juego: %s\nPortal Virtual: %s\nServicio IR: %s (stubs: %lu)\nTX/RX IPC: %lu / %lu\n\nFigura: %s\nToy ID: 0x%04X | Variant: 0x%04X | NUID: %08lX",
+            "Juego: %s\nEmulacion IR: DESACTIVADA (protocolo sin verificar)\n\nDump: %s\nToy ID provisional: 0x%04X\nVariant provisional: 0x%04X\nNUID: %08lX",
             gameName,
-            g_PortalEngine.IsEnabled() ? "ON" : "OFF",
-            irName,
-            diag.svcStubsPatched,
-            diag.txPacketsSeen,
-            diag.rxPacketsServed,
             info.fileName.c_str(),
             info.toyId,
             info.variantId,
@@ -115,41 +94,31 @@ static void CurrentSkylanderFunc(MenuEntry* entry) {
         std::snprintf(
             buf,
             sizeof(buf),
-            "Juego: %s\nPortal Virtual: %s\nServicio IR: %s (stubs: %lu)\nTX/RX IPC: %lu / %lu\n\nFigura: Ninguna colocada",
-            gameName,
-            g_PortalEngine.IsEnabled() ? "ON" : "OFF",
-            irName,
-            diag.svcStubsPatched,
-            diag.txPacketsSeen,
-            diag.rxPacketsServed
+            "Juego: %s\nEmulacion IR: DESACTIVADA\n\nNo hay ningun dump cargado.",
+            gameName
         );
     }
-    MessageBox("Current Skylander", buf)();
+    MessageBox("Estado del Virtual Portal", buf)();
 }
 
 static void ReloadFigureFunc(MenuEntry* entry) {
+    (void)entry;
     std::string err;
     if (!g_FigureLoader.Reload(err)) {
         MessageBox("No se pudo recargar", err)();
         return;
     }
     g_PortalEngine.NotifyFigurePlaced();
-    MessageBox("Figura recargada", "Se ha restaurado la copia en RAM desde el dump original en /3ds/Skylanders/.")();
-}
-
-static void ToggleTraceFunc(MenuEntry* entry) {
-    bool next = !g_IrHook.GetDiagnostics().traceToSd;
-    g_IrHook.SetTraceEnabled(next);
-    if (g_TraceEntry) {
-        g_TraceEntry->Name() = next ? "IR IPC Trace Log: ON" : "IR IPC Trace Log: OFF";
-    }
+    MessageBox("Dump recargado", "Se ha restaurado la copia en RAM desde el archivo original de la SD.")();
 }
 
 int main(void) {
+    g_PortalEngine.SetEnabled(false);
+
     auto* menu = new PluginMenu(
         "Skylanders Virtual Portal",
         0, 1, 0,
-        "Emulador experimental del Portal of Power por IR (ir:u / ir:USER) mediante CTRPluginFramework."
+        "Gestor experimental de dumps Skylanders desde la tarjeta SD. La emulacion IR esta desactivada."
     );
 
     menu->SynchronizeWithFrame(true);
@@ -159,51 +128,42 @@ int main(void) {
     auto* folder = new MenuFolder("Skylanders Virtual Portal");
 
     g_TogglePortalEntry = new MenuEntry(
-        "Virtual Portal: OFF",
+        "Virtual Portal: DISABLED (testing)",
         nullptr,
         ToggleVirtualPortalFunc,
-        "Activa o desactiva la interceptación IPC del portal infrarrojo."
+        "La emulacion IR esta desactivada temporalmente durante las pruebas."
     );
     folder->Append(g_TogglePortalEntry);
 
     folder->Append(new MenuEntry(
-        "Select Skylander",
+        "Select Skylander dump",
         nullptr,
         SelectSkylanderFunc,
-        "Explora /3ds/Skylanders/ en la tarjeta SD y carga un dump de 1024 bytes."
+        "Explora la carpeta de Skylanders de la SD y carga un archivo para inspeccion experimental."
     ));
 
     folder->Append(new MenuEntry(
-        "Remove Skylander",
+        "Remove Skylander dump",
         nullptr,
         RemoveSkylanderFunc,
-        "Retira la figura virtual actual sin cerrar el juego."
+        "Elimina de RAM el dump cargado."
     ));
 
     folder->Append(new MenuEntry(
         "Current Skylander",
         nullptr,
         CurrentSkylanderFunc,
-        "Muestra la figura activa, Toy ID, servicio IR detectado y contadores IPC."
+        "Muestra el juego detectado y los datos provisionales del dump cargado."
     ));
 
     folder->Append(new MenuEntry(
-        "Reload Figure",
+        "Reload dump",
         nullptr,
         ReloadFigureFunc,
-        "Vuelve a leer el dump original desde la SD hacia RAM."
+        "Vuelve a leer el archivo original de la SD hacia RAM."
     ));
 
-    g_TraceEntry = new MenuEntry(
-        "IR IPC Trace Log: OFF",
-        nullptr,
-        ToggleTraceFunc,
-        "Registra paquetes IR en /3ds/Skylanders/ir_trace.log para depuración en consola real."
-    );
-    folder->Append(g_TraceEntry);
-
     *menu += folder;
-
     menu->Run();
 
     g_IrHook.Uninstall();

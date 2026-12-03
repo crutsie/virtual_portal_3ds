@@ -9,12 +9,12 @@ Targets: 0
 
 Title: Skylanders Virtual Portal 3DS
 
-Summary: Emulador experimental del Portal of Power para Nintendo 3DS
+Summary: Gestor experimental de dumps Skylanders para Nintendo 3DS
 
 Description: |
   Plugin CTRPluginFramework para Luma3DS.
-  Incluye reconocimiento de Spyro's Adventure, Giants,
-  SuperChargers Racing, SWAP Force y Trap Team.
+  Permite explorar y cargar dumps experimentales desde la tarjeta SD.
+  La emulacion IR permanece desactivada mientras se verifica el protocolo.
 
 Compatibility: All
 MemorySize: 5MiB
