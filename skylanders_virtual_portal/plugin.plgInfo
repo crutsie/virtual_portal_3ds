@@ -1,23 +1,11 @@
-
 Author: HomebrewDev
 
 Version:
-  Major: 0
-  Minor: 2
-  Revision: 0
+    Major: 0
+    Minor: 2
+    Revision: 0
 
-Targets:
-  - 1125899907067392
-  - 1125899907153920
-  - 1125899907439872
-  - 1125899907511552
-  - 1125899907511808
-  - 1125899908308480
-  - 1125899908328960
-  - 1125899907785984
-  - 1125899907792640
-  - 1125899908092416
-  - 1125899908136448
+Targets: 0
 
 Title: Skylanders Virtual Portal 3DS
 
@@ -30,4 +18,3 @@ Description: |
 
 Compatibility: All
 MemorySize: 5MiB
-
