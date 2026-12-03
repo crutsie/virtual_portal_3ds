@@ -43,12 +43,18 @@ jobs:
 
 
 
-      - name: Build CTRPluginFramework
+           - name: Build CTRPluginFramework
         run: |
           git clone --depth=1 https://gitlab.com/thepixellizeross/ctrpluginframework.git /tmp/ctrpf
           make -C /tmp/ctrpf/Library -j$(nproc)
           make -C /tmp/ctrpf/Library install
           cp -f /tmp/ctrpf/Library/3gx.ld ./3gx.ld 2>/dev/null || true
+
+      - name: Check missing types.h
+        run: |
+          echo "Buscando types.h..."
+          find /opt/devkitpro -iname "types.h" 2>/dev/null
+          find /tmp/ctrpf -iname "types.h" 2>/dev/null
 
       - name: Compile plugin
         run: make
