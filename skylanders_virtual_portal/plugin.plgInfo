@@ -1,19 +1,33 @@
+
 Author: HomebrewDev
+
 Version:
   Major: 0
-  Minor: 1
+  Minor: 2
   Revision: 0
+
 Targets:
-  - 0x0004000000036E00 # Skylanders: Spyro's Adventure (USA)
-  - 0x0004000000036F00 # Skylanders: Spyro's Adventure (EUR)
-  - 0x00040000000A3600 # Skylanders Giants (USA)
-  - 0x00040000000A3500 # Skylanders Giants (EUR)
-  - 0x0004000000165E00 # Skylanders: SuperChargers Racing (USA)
-  - 0x000400000016AE00 # Skylanders: SuperChargers Racing (EUR)
+  - 1125899907067392
+  - 1125899907153920
+  - 1125899907439872
+  - 1125899907511552
+  - 1125899907511808
+  - 1125899908308480
+  - 1125899908328960
+  - 1125899907785984
+  - 1125899907792640
+  - 1125899908092416
+  - 1125899908136448
+
 Title: Skylanders Virtual Portal 3DS
-Summary: Emulador modular del Portal of Power por IR para Nintendo 3DS (.3gx)
+
+Summary: Emulador experimental del Portal of Power para Nintendo 3DS
+
 Description: |
-  Plugin CTRPluginFramework (.3gx) para Luma3DS con selector de dumps en /3ds/Skylanders/
-  e interceptación experimental de servicios IR (ir:u / ir:USER).
+  Plugin CTRPluginFramework para Luma3DS.
+  Incluye reconocimiento de Spyro's Adventure, Giants,
+  SuperChargers Racing, SWAP Force y Trap Team.
+
 Compatibility: All
 MemorySize: 5MiB
+
