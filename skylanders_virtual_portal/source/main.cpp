@@ -26,12 +26,15 @@ static void RefreshPortalMenuLabel() {
 }
 
 static void ToggleVirtualPortalFunc(MenuEntry* entry) {
-    bool nextState = !g_PortalEngine.IsEnabled();
-    if (nextState && !g_IrHook.GetDiagnostics().hooksInstalled) {
-        g_IrHook.Install();
-    }
-    g_PortalEngine.SetEnabled(nextState);
+    (void)entry;
+
+    MessageBox(
+        "La emulacion IR esta desactivada temporalmente. "
+        "El protocolo todavia no esta verificado."
+    )();
+
     RefreshPortalMenuLabel();
+}
 
     if (nextState) {
         MessageBox(
@@ -201,7 +204,6 @@ int main(void) {
 
     *menu += folder;
 
-    g_IrHook.Install();
     menu->Run();
 
     g_IrHook.Uninstall();
