@@ -1,4 +1,3 @@
-
 name: Build skylanders_virtual_portal.3gx
 
 on:
@@ -18,18 +17,21 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
       - name: Install build utilities
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git make g++ ca-certificates
+          apt-get install -y --no-install-recommends git make g++ ca-certificates libyaml-cpp-dev
 
-      - name: Build 3gxtool and CTRPluginFramework
+      - name: Build 3gxtool
         run: |
-          set -x
           git clone --depth=1 https://github.com/Nanquitas/3gxtool.git /tmp/3gxtool
-          make -C /tmp/3gxtool -j$(nproc)
-          cp /tmp/3gxtool/3gxtool $DEVKITPRO/tools/bin/
+          make -C /tmp/3gxtool LIBDIRS=/usr/lib/x86_64-linux-gnu -j$(nproc)
+          cp /tmp/3gxtool/3gxtool.exe "$DEVKITPRO/tools/bin/3gxtool"
+          chmod +x "$DEVKITPRO/tools/bin/3gxtool"
 
+      - name: Build CTRPluginFramework
+        run: |
           git clone --depth=1 https://gitlab.com/thepixellizeross/ctrpluginframework.git /tmp/ctrpf
           make -C /tmp/ctrpf/Library -j$(nproc)
           make -C /tmp/ctrpf/Library install
