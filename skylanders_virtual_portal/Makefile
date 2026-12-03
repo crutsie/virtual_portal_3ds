@@ -31,7 +31,7 @@ else
   # --- Modo clásico con devkitPro / DEVKITARM ---
   include $(DEVKITARM)/3ds_rules
   CTRPF_DIR   ?= $(DEVKITPRO)/libctrpf
-  LINKSCRIPT  ?= $(firstword $(wildcard $(CURDIR)/3gx.ld $(CTRPF_DIR)/3gx.ld $(DEVKITPRO)/libctrpf/3gx.ld $(DEVKITPRO)/libctru/3gx.ld))
+  LINKSCRIPT ?= $(firstword $(wildcard $(CURDIR)/3gx.ld $(CTRPF_DIR)/3gx.ld $(DEVKITPRO)/libctrpf/3gx.ld $(DEVKITPRO)/libctru/3gx.ld))
   THREEXTOOL  := 3gxtool
   LDFLAGS     := $(if $(LINKSCRIPT),-T $(LINKSCRIPT)) $(ARCH) -Os -Wl,--gc-sections,-Map,$(TARGET).map
   LIBDIRS_FLG := -L$(CTRULIB)/lib -L$(CTRPF_DIR)/lib -L$(DEVKITPRO)/libctrpf/lib
