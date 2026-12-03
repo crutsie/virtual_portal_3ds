@@ -35,7 +35,7 @@ else
   THREEXTOOL  := 3gxtool
   LDFLAGS     := $(if $(LINKSCRIPT),-T $(LINKSCRIPT)) $(ARCH) -Os -Wl,--gc-sections,-Map,$(TARGET).map
   LIBDIRS_FLG := -L$(CTRULIB)/lib -L$(CTRPF_DIR)/lib -L$(DEVKITPRO)/libctrpf/lib
-  EXTRA_INC   := -I$(CTRULIB)/include -I$(CTRPF_DIR)/include -I$(DEVKITPRO)/libctrpf/include
+  EXTRA_INC   := -I$(CTRULIB)/include -I$(CTRULIB)/include/3ds -I$(CTRPF_DIR)/include -I$(DEVKITPRO)/libctrpf/include
 endif
 
 LIBS        := $(LIBDIRS_FLG) -lctrpf -lctru -lm
