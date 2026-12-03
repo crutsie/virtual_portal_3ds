@@ -6,16 +6,25 @@ namespace SkylandersPortal {
 
 using namespace CTRPluginFramework;
 
+
 SupportedGame IdentifyRunningGame(u64 titleId, const char** outName) {
     for (const auto& entry : SUPPORTED_TITLES) {
         if (entry.titleId == titleId) {
-            if (outName) *outName = entry.name;
+            if (outName) {
+                *outName = entry.name;
+            }
+
             return entry.game;
         }
     }
-    if (outName) *outName = "Juego no listado";
+
+    if (outName) {
+        *outName = "Juego no listado";
+    }
+
     return SupportedGame::Unknown;
 }
+
 
 static std::string ExtractFileName(const std::string& path) {
     auto pos = path.find_last_of('/');
