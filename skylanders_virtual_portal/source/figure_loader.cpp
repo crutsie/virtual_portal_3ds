@@ -43,7 +43,7 @@ bool FigureLoader::LoadFromSd(const std::string& fullPath, std::string& outError
     u64 size = file.GetSize();
     if (size != SKYLANDER_DUMP_SIZE) {
         file.Close();
-        outError = "Tamaño inválido: se esperan exactamente 1024 bytes (MIFARE 1K).";
+        outError = "Tamano no compatible. El cargador experimental actual solo acepta archivos de 1024 bytes.";
         return false;
     }
 
